@@ -1,0 +1,207 @@
+-
+  name: 'vera[tag] domain verification'
+  uriPattern: '.well-known/veratag-verify-{token}.txt'
+  defaults:
+    '@package': 'Kladero.VeraTag'
+    '@controller': 'Verification'
+    '@action': 'show'
+    '@format': 'txt'
+  httpMethods: ['GET']
+-
+  name: 'vera[tag] push receiver'
+  uriPattern: 'veratag/v1/push-api/receive'
+  defaults:
+    '@package': 'Kladero.VeraTag'
+    '@controller': 'Push'
+    '@action': 'receive'
+    '@format': 'json'
+  httpMethods: ['POST']
+-
+  name: 'vera[tag] render script'
+  uriPattern: 'veratag/v1/render-scripts'
+  defaults:
+    '@package': 'Kladero.VeraTag'
+    '@controller': 'Renderer'
+    '@action': 'show'
+    '@format': 'js'
+  httpMethods: ['GET']
+-
+  name: 'vera[tag] admin GET settings'
+  uriPattern: 'veratag/admin-api/v1/settings'
+  defaults:
+    '@package': 'Kladero.VeraTag'
+    '@controller': 'AdminApi'
+    '@action': 'settings'
+    '@format': 'json'
+  httpMethods: ['GET']
+-
+  name: 'vera[tag] admin POST settings'
+  uriPattern: 'veratag/admin-api/v1/settings'
+  defaults:
+    '@package': 'Kladero.VeraTag'
+    '@controller': 'AdminApi'
+    '@action': 'updateSettings'
+    '@format': 'json'
+  httpMethods: ['POST']
+-
+  name: 'vera[tag] admin PUT visitor-disclosure-language-settings'
+  uriPattern: 'veratag/admin-api/v1/visitor-disclosure-language-settings'
+  defaults:
+    '@package': 'Kladero.VeraTag'
+    '@controller': 'AdminApi'
+    '@action': 'language'
+    '@format': 'json'
+  httpMethods: ['PUT']
+-
+  name: 'vera[tag] admin POST host-setup'
+  uriPattern: 'veratag/admin-api/v1/host-setup'
+  defaults:
+    '@package': 'Kladero.VeraTag'
+    '@controller': 'AdminApi'
+    '@action': 'hostSetup'
+    '@format': 'json'
+  httpMethods: ['POST']
+-
+  name: 'vera[tag] admin GET verification-file'
+  uriPattern: 'veratag/admin-api/v1/verification-file'
+  defaults:
+    '@package': 'Kladero.VeraTag'
+    '@controller': 'AdminApi'
+    '@action': 'verification'
+    '@format': 'json'
+  httpMethods: ['GET']
+-
+  name: 'vera[tag] admin POST verification-file'
+  uriPattern: 'veratag/admin-api/v1/verification-file'
+  defaults:
+    '@package': 'Kladero.VeraTag'
+    '@controller': 'AdminApi'
+    '@action': 'configureVerification'
+    '@format': 'json'
+  httpMethods: ['POST']
+-
+  name: 'vera[tag] admin DELETE verification-file'
+  uriPattern: 'veratag/admin-api/v1/verification-file'
+  defaults:
+    '@package': 'Kladero.VeraTag'
+    '@controller': 'AdminApi'
+    '@action': 'removeVerification'
+    '@format': 'json'
+  httpMethods: ['DELETE']
+-
+  name: 'vera[tag] admin GET pull-synchronization/status'
+  uriPattern: 'veratag/admin-api/v1/pull-synchronization/status'
+  defaults:
+    '@package': 'Kladero.VeraTag'
+    '@controller': 'AdminApi'
+    '@action': 'pullStatus'
+    '@format': 'json'
+  httpMethods: ['GET']
+-
+  name: 'vera[tag] admin POST pull-synchronization/run'
+  uriPattern: 'veratag/admin-api/v1/pull-synchronization/run'
+  defaults:
+    '@package': 'Kladero.VeraTag'
+    '@controller': 'AdminApi'
+    '@action': 'runPull'
+    '@format': 'json'
+  httpMethods: ['POST']
+-
+  name: 'vera[tag] admin GET raw-disclosures'
+  uriPattern: 'veratag/admin-api/v1/raw-disclosures'
+  defaults:
+    '@package': 'Kladero.VeraTag'
+    '@controller': 'AdminApi'
+    '@action': 'rawDisclosures'
+    '@format': 'json'
+  httpMethods: ['GET']
+-
+  name: 'vera[tag] admin GET content-overview'
+  uriPattern: 'veratag/admin-api/v1/content-overview'
+  defaults:
+    '@package': 'Kladero.VeraTag'
+    '@controller': 'AdminApi'
+    '@action': 'content'
+    '@format': 'json'
+  httpMethods: ['GET']
+-
+  name: 'vera[tag] admin GET content-overview/page-urls'
+  uriPattern: 'veratag/admin-api/v1/content-overview/page-urls'
+  defaults:
+    '@package': 'Kladero.VeraTag'
+    '@controller': 'AdminApi'
+    '@action': 'contentPageUrls'
+    '@format': 'json'
+  httpMethods: ['GET']
+-
+  name: 'vera[tag] admin GET render-script-sync/status'
+  uriPattern: 'veratag/admin-api/v1/render-script-sync/status'
+  defaults:
+    '@package': 'Kladero.VeraTag'
+    '@controller': 'AdminApi'
+    '@action': 'rendererStatus'
+    '@format': 'json'
+  httpMethods: ['GET']
+-
+  name: 'vera[tag] admin POST render-script-sync/pull'
+  uriPattern: 'veratag/admin-api/v1/render-script-sync/pull'
+  defaults:
+    '@package': 'Kladero.VeraTag'
+    '@controller': 'AdminApi'
+    '@action': 'syncRenderers'
+    '@format': 'json'
+  httpMethods: ['POST']
+-
+  name: 'vera[tag] admin GET push-api'
+  uriPattern: 'veratag/admin-api/v1/push-api'
+  defaults:
+    '@package': 'Kladero.VeraTag'
+    '@controller': 'AdminApi'
+    '@action': 'pushStatus'
+    '@format': 'json'
+  httpMethods: ['GET']
+-
+  name: 'vera[tag] admin PUT push-api'
+  uriPattern: 'veratag/admin-api/v1/push-api'
+  defaults:
+    '@package': 'Kladero.VeraTag'
+    '@controller': 'AdminApi'
+    '@action': 'configurePush'
+    '@format': 'json'
+  httpMethods: ['PUT']
+-
+  name: 'vera[tag] admin DELETE push-api'
+  uriPattern: 'veratag/admin-api/v1/push-api'
+  defaults:
+    '@package': 'Kladero.VeraTag'
+    '@controller': 'AdminApi'
+    '@action': 'removePush'
+    '@format': 'json'
+  httpMethods: ['DELETE']
+-
+  name: 'vera[tag] admin PATCH push-api/enabled'
+  uriPattern: 'veratag/admin-api/v1/push-api/enabled'
+  defaults:
+    '@package': 'Kladero.VeraTag'
+    '@controller': 'AdminApi'
+    '@action': 'enablePush'
+    '@format': 'json'
+  httpMethods: ['PATCH']
+-
+  name: 'vera[tag] admin GET push-api/recent'
+  uriPattern: 'veratag/admin-api/v1/push-api/recent'
+  defaults:
+    '@package': 'Kladero.VeraTag'
+    '@controller': 'AdminApi'
+    '@action': 'pushHistory'
+    '@format': 'json'
+  httpMethods: ['GET']
+-
+  name: 'vera[tag] admin POST unregister-from-channel'
+  uriPattern: 'veratag/admin-api/v1/unregister-from-channel'
+  defaults:
+    '@package': 'Kladero.VeraTag'
+    '@controller': 'AdminApi'
+    '@action': 'disconnect'
+    '@format': 'json'
+  httpMethods: ['POST']

@@ -1,0 +1,12 @@
+import { readFileSync, cpSync, rmSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { zipEntries, readVersion } from './package-package.mjs';
+import { runtimeEntries } from './runtime-entries.mjs';
+const root=fileURLToPath(new URL('../',import.meta.url));
+const manifest=JSON.parse(readFileSync(path.join(root,'package.json'),'utf8'));
+const version=readVersion(root);
+rmSync(path.join(root,'Resources/Public/admin'),{recursive:true,force:true});
+cpSync(path.join(root,'assets/admin'),path.join(root,'Resources/Public/admin'),{recursive:true});
+zipEntries(runtimeEntries(root),path.join(root,'dist',`${manifest.name}-${version}.zip`));
+console.log(`Built dist/${manifest.name}-${version}.zip`);

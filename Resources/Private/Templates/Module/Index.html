@@ -1,0 +1,16 @@
+<link rel="stylesheet" href="{stylesheet}" />
+<nav aria-label="vera[tag] administration">
+    <f:for each="{navigation}" as="item">
+        <f:if condition="{item.active}">
+            <f:then>
+                <a class="neos-button neos-button-primary" aria-current="page" href="{item.url}">{item.label}</a>
+            </f:then>
+            <f:else>
+                <a class="neos-button" href="{item.url}">{item.label}</a>
+            </f:else>
+        </f:if>
+    </f:for>
+</nav>
+<div id="veratag-admin-root"></div>
+<script>window.veratagAdminConfig = {bootstrap -> f:format.raw()};</script>
+<script type="module" src="{script}"></script>

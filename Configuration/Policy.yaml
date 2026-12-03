@@ -1,0 +1,32 @@
+privilegeTargets:
+  'Neos\Neos\Security\Authorization\Privilege\ModulePrivilege':
+    'Kladero.VeraTag:Module':
+      matcher: 'management/veratag'
+  'Neos\Flow\Security\Authorization\Privilege\Method\MethodPrivilege':
+    'Kladero.VeraTag:ModuleActions':
+      matcher: 'method(Kladero\VeraTag\Controller\ModuleController->.*Action())'
+    'Kladero.VeraTag:AdminApi':
+      matcher: 'method(Kladero\VeraTag\Controller\AdminApiController->.*Action())'
+    'Kladero.VeraTag:Verify':
+      matcher: 'method(Kladero\VeraTag\Controller\VerificationController->showAction())'
+    'Kladero.VeraTag:PushReceiver':
+      matcher: 'method(Kladero\VeraTag\Controller\PushController->receiveAction())'
+    'Kladero.VeraTag:RenderScript':
+      matcher: 'method(Kladero\VeraTag\Controller\RendererController->showAction())'
+roles:
+  'Neos.Neos:Administrator':
+    privileges:
+      - privilegeTarget: 'Kladero.VeraTag:Module'
+        permission: GRANT
+      - privilegeTarget: 'Kladero.VeraTag:ModuleActions'
+        permission: GRANT
+      - privilegeTarget: 'Kladero.VeraTag:AdminApi'
+        permission: GRANT
+  'Neos.Flow:Everybody':
+    privileges:
+      - privilegeTarget: 'Kladero.VeraTag:Verify'
+        permission: GRANT
+      - privilegeTarget: 'Kladero.VeraTag:PushReceiver'
+        permission: GRANT
+      - privilegeTarget: 'Kladero.VeraTag:RenderScript'
+        permission: GRANT

@@ -1,0 +1,31 @@
+Neos:
+  Flow:
+    mvc:
+      routes:
+        'Kladero.VeraTag':
+          position: 'before Neos.Neos'
+    http:
+      middlewares:
+        'Kladero.VeraTag:disclosures':
+          position: 'before dispatch'
+          middleware: 'Kladero\VeraTag\Features\Frontend\DisclosureMiddleware'
+    security:
+      authentication:
+        providers:
+          # Neos signs backend users in only for the controllers listed here.
+          'Neos.Neos:Backend':
+            requestPatterns:
+              'Kladero.VeraTag:AdminApi':
+                pattern: 'ControllerObjectName'
+                patternOptions:
+                  controllerObjectNamePattern: 'Kladero\VeraTag\Controller\AdminApiController'
+  Neos:
+    modules:
+      management:
+        submodules:
+          veratag:
+            label: 'vera[tag]'
+            description: 'Manage content disclosures and synchronization.'
+            controller: 'Kladero\VeraTag\Controller\ModuleController'
+            icon: 'icon-tag'
+            privilegeTarget: 'Kladero.VeraTag:Module'
